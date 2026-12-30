@@ -104,14 +104,26 @@ git log --oneline --graph
 
 ### 3. Ignore, stash, cherry-pick, revert, tag (73, 79, 82–84)
 
-.gitignore-ийн дүрмийг шалгаад локал өөрчлөлт түр хадгалах, өөр салбарын нэг commit авах, commit-ийг буцаах алхмуудыг турш.
+Эхлээд .gitignore-ийн дүрмийг шалгана. Энэ репод *.tmp болон *.log файлууд ignore хийгдсэн.
 
 ~~~bash
+echo test > sample.tmp
+echo log > debug.log
 git status --short --ignored
+~~~
+
+Дараа нь lab/feature дээр хянагдаж буй feature-note.txt-д түр мөр нэмээд, stash-demo.txt үүсгэн stash туршина. -u нь untracked файлыг хамт хадгална.
+
+~~~bash
+echo түр мөр >> feature-note.txt
+echo түр файл > stash-demo.txt
 git stash push -u -m "түр хадгалсан ажил"
 git stash list
 git stash pop
-git log --oneline --all
+git status --short
+git restore feature-note.txt
+git clean -f -- stash-demo.txt
+git clean -fx -- sample.tmp debug.log
 ~~~
 
 Cherry-pick туршилт: lab/base дээр cherry-demo.txt нэмээд commit хийнэ. Commit-ийн SHA-г git log -1 --oneline-оос авч, lab/feature дээр шилжээд командыг ажиллуул.
