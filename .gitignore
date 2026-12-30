@@ -1,0 +1,9 @@
+# Local secrets
+.env
+
+# Logs and temporary practice files
+*.log
+*.tmp
+
+# Build output
+/build/
